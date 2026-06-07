@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz OS Linux — Accueil</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 60%,#0f172a 100%);padding:40px 20px;text-align:center;border-bottom:1px solid var(--border)}
+.hero h1{font-size:2rem;font-weight:700;background:linear-gradient(90deg,#3b82f6,#06b6d4,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.hero p{color:var(--muted);font-size:.95rem}
+.hero .badge{display:inline-block;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:#3b82f6;padding:4px 14px;border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;padding:28px 20px;max-width:960px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;text-decoration:none;color:var(--text);transition:all .22s;display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c)}
+.card:hover{border-color:var(--c);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.card-num{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted)}
+.card-icon{font-size:1.6rem;margin:4px 0}
+.card-name{font-weight:700;font-size:.9rem;line-height:1.3}
+.card-count{font-size:.72rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px}
+.card-bar{background:var(--surface2);border-radius:4px;height:5px;margin-top:10px;overflow:hidden}
+.card-bar-fill{height:100%;background:var(--c);border-radius:4px;width:0%;transition:width .6s ease}
+.card-score{font-size:.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted);margin-top:2px}
+.stats-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:0 20px 28px;max-width:960px;margin:0 auto}
+.stat-pill{background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:8px 18px;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted)}
+.stat-pill span{color:var(--text);font-weight:700}
+.reset-btn{display:block;margin:0 auto 32px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 20px;border-radius:6px;cursor:pointer;font-family:'Sora',sans-serif;font-size:.82rem;transition:all .2s}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>🐧 Quiz OS Linux</h1>
+  <p>Prépare ton examen module par module</p>
+  <div class="badge">501 questions · 10 modules</div>
+</div>
+<div style="max-width:960px;margin:0 auto">
+  <div class="stats-row">
+    <div class="stat-pill">Total répondues : <span id="s-done">0</span></div>
+    <div class="stat-pill">Correctes : <span id="s-correct">0</span></div>
+    <div class="stat-pill">Taux global : <span id="s-pct">—</span></div>
+  </div>
+</div>
+<div class="grid">
+    <a href="quiz_01_utilisateurs.html" class="card" id="card-utilisateurs" style="--c:#3b82f6">
+      <span class="card-num">01</span>
+      <span class="card-icon">👤</span>
+      <span class="card-name">Utilisateurs & Droits</span>
+      <span class="card-count">51 questions</span>
+      <div class="card-bar"><div class="card-bar-fill" id="bar-utilisateurs"></div></div>
+      <span class="card-score" id="score-utilisateurs">—</span>
+    </a>
+    <a href="quiz_02_arborescence.html" class="card" id="card-arborescence" style="--c:#10b981">
+      <span class="card-num">02</span>
+      <span class="card-icon">🌳</span>
+      <span class="card-name">Arborescence Linux</span>
+      <span class="card-count">51 questions</span>
+      <div class="card-bar"><div class="card-bar-fill" id="bar-arborescence"></div></div>
+      <span class="card-score" id="score-arborescence">—</span>
+    </a>
+    <a href="quiz_03_processus.html" class="card" id="card-processus" style="--c:#8b5cf6">
+      <span class="card-num">03</span>
+      <span class="card-icon">⚙️</span>
+      <span class="card-name">Programmes & Processus</span>
+      <span class="card-count">51 questions</span>
+      <div class="card-bar"><div class="card-bar-fill" id="bar-processus"></div></div>
+      <span class="card-score" id="score-processus">—</span>
+    </a>
+    <a href="quiz_04_reseau.html" class="card" id="card-reseau" style="--c:#06b6d4">
+      <span class="card-num">04</span>
+      <span class="card-icon">🌐</span>
+      <span class="card-name">Configuration Réseau</span>
+      <span class="card-count">50 questions</span>
+      <div class="card-bar"><div class="card-bar-fill" id="bar-reseau"></div></div>
+      <span class="card-score" id="score-reseau">—</span>
+    </a>
+    <a href="quiz_05_paquets.html" class="card" id="card-paquets" style="--c:#f59e0b">
+      <span class="card-num">05</span>
+      <span class="card-icon">📦</span>
+      <span class="card-name">Paquets & Dépendances</span>
+      <span class="card-count">50 questions</span>
+      <div class="card-bar"><div class="card-bar-fill" id="bar-paquets"></div></div>
+      <span class="card-score" id="score-paquets">—</span>
+    </a>
+    <a href="quiz_06_connexion.html" class="card" id="card-connexion" style="--c:#ef4444">
+      <span class="card-num">06</span>
+      <span class="card-icon">🔑</span>
+      <span class="card-name">Connexion SSH</span>
+      <span class="card-count">45 questions</span>
+      <div class="card-bar"><div class="card-bar-fill" id="bar-connexion"></div></div>
+      <span class="card-score" id="score-connexion">—</span>
+    </a>
+    <a href="quiz_07_disques.html" class="card" id="card-disques" style="--c:#ec4899">
+      <span class="card-num">07</span>
+      <span class="card-icon">💾</span>
+      <span class="card-name">Gestion des Disques</span>
+      <span class="card-count">50 questions</span>
+      <div class="card-bar"><div class="card-bar-fill" id="bar-disques"></div></div>
+      <span class="card-score" id="score-disques">—</span>
+    </a>
+    <a href="quiz_08_partitions.html" class="card" id="card-partitions" style="--c:#f97316">
+      <span class="card-num">08</span>
+      <span class="card-icon">🗂️</span>
+      <span class="card-name">Disques & Partitions</span>
+      <span class="card-count">50 questions</span>
+      <div class="card-bar"><div class="card-bar-fill" id="bar-partitions"></div></div>
+      <span class="card-score" id="score-partitions">—</span>
+    </a>
+    <a href="quiz_09_systemd.html" class="card" id="card-systemd" style="--c:#6366f1">
+      <span class="card-num">09</span>
+      <span class="card-icon">⚡</span>
+      <span class="card-name">Systemd</span>
+      <span class="card-count">52 questions</span>
+      <div class="card-bar"><div class="card-bar-fill" id="bar-systemd"></div></div>
+      <span class="card-score" id="score-systemd">—</span>
+    </a>
+    <a href="quiz_10_synthese.html" class="card" id="card-synthese" style="--c:#14b8a6">
+      <span class="card-num">10</span>
+      <span class="card-icon">📚</span>
+      <span class="card-name">Synthèse OS Linux</span>
+      <span class="card-count">51 questions</span>
+      <div class="card-bar"><div class="card-bar-fill" id="bar-synthese"></div></div>
+      <span class="card-score" id="score-synthese">—</span>
+    </a></div>
+<button class="reset-btn" onclick="resetAll()">🗑️ Réinitialiser tous les scores</button>
+<script>
+const MODULES = [{'id': 'utilisateurs', 'nb': 51}, {'id': 'arborescence', 'nb': 51}, {'id': 'processus', 'nb': 51}, {'id': 'reseau', 'nb': 50}, {'id': 'paquets', 'nb': 50}, {'id': 'connexion', 'nb': 45}, {'id': 'disques', 'nb': 50}, {'id': 'partitions', 'nb': 50}, {'id': 'systemd', 'nb': 52}, {'id': 'synthese', 'nb': 51}];
+function loadScores(){
+  const sc = JSON.parse(localStorage.getItem('quiz_scores')||'{}');
+  let totalDone=0,totalCorrect=0;
+  MODULES.forEach(m=>{
+    const s=sc[m.id];
+    const bar=document.getElementById('bar-'+m.id);
+    const scoreEl=document.getElementById('score-'+m.id);
+    if(s&&s.total>0){
+      const pct=Math.round(s.correct/s.total*100);
+      if(bar)bar.style.width=pct+'%';
+      if(scoreEl)scoreEl.textContent=s.correct+'/'+s.total+' ('+pct+'%)';
+      scoreEl.style.color=pct>=70?'#10b981':pct>=50?'#f59e0b':'#ef4444';
+      totalDone+=s.total;totalCorrect+=s.correct;
+    }
+  });
+  document.getElementById('s-done').textContent=totalDone;
+  document.getElementById('s-correct').textContent=totalCorrect;
+  document.getElementById('s-pct').textContent=totalDone>0?Math.round(totalCorrect/totalDone*100)+'%':'—';
+}
+function resetAll(){
+  if(confirm('Réinitialiser tous les scores ?')){
+    localStorage.removeItem('quiz_scores');
+    loadScores();
+    document.querySelectorAll('.card-bar-fill').forEach(b=>b.style.width='0%');
+    document.querySelectorAll('.card-score').forEach(s=>{s.textContent='—';s.style.color=''});
+  }
+}
+loadScores();
+</script>
+</body>
+</html>
